@@ -79,6 +79,13 @@ function amountOrError(value: string): number | SaveResult {
 }
 
 function persist(next: PersistedAppData): SaveResult {
+  if (useFinanceStore.getState().persistenceError) {
+    return {
+      ok: false,
+      error:
+        'Saved data could not be read. Clear the local data before making changes.',
+    }
+  }
   const result = saveAppData(next)
   return result.ok ? { ok: true } : { ok: false, error: result.error ?? 'Unable to save data.' }
 }
