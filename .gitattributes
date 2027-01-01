@@ -1,0 +1,2 @@
+# Keep vendored tooling scripts out of GitHub language statistics
+.specify/** linguist-vendored
